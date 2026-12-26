@@ -13,11 +13,11 @@ Built by **CnG Soft**.
 
 ## ✨ Live Preview
 
-<img src="assets/streak.svg" width="495" alt="Contribution streak" />
+<img src="assets/streak.svg?v=1" width="495" alt="Contribution streak" />
 
-<img src="assets/stats.svg" width="495" alt="Profile stats" />
+<img src="assets/stats.svg?v=1" width="495" alt="Profile stats" />
 
-<img src="assets/languages.svg" width="495" alt="Top languages" />
+<img src="assets/languages.svg?v=1" width="495" alt="Top languages" />
 
 > Cards are generated on a schedule and committed to your repo. The previews above are placeholders — run the action once to see your live metrics.
 
