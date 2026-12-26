@@ -89,7 +89,7 @@ async function detectStackAcrossProjects(apiBase, token, projects, localBadges) 
   const merged = new Map();
   for (const b of localBadges || []) merged.set(b.name, b);
 
-  for (const p of (projects || []).slice(0, 100)) {
+  for (const p of (projects || []).slice(0, 15)) {
     try {
       const tree = await glFetch(`${apiBase}/projects/${p.id}/repository/tree?per_page=100`, token);
       if (!Array.isArray(tree)) continue;

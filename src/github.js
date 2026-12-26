@@ -99,7 +99,6 @@ async function getRepoStats(token, username) {
   const langBytes = {};
   for (const repo of repos) {
     stars += repo.stargazers_count || 0;
-    if (repo.fork) continue;
     try {
       const langs = await ghFetch(repo.languages_url, token);
       for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;

@@ -4,8 +4,8 @@ name: Auto Stack Metrics
 
 on:
   schedule:
-    # Refresh every 48 hours (00:00 UTC)
-    - cron: '0 0 */2 * *'
+    # Weekly refresh (Mondays 00:00 UTC)
+    - cron: '0 0 * * 1'
   workflow_dispatch:
 
 permissions:
