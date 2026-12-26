@@ -4,8 +4,8 @@ name: Auto Stack Metrics
 
 on:
   schedule:
-    # Weekly refresh (Mondays 00:00 UTC)
-    - cron: '0 0 * * 1'
+    # Refresh every 48 hours (00:00 UTC)
+    - cron: '0 0 */2 * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,7 @@ jobs:
           readme-path: README.md
 
       - name: Commit updated cards
+        # Tip: append ?v=${{ github.sha }} to SVG URLs in README.md to bust GitHub Camo cache
         run: |
           git config user.name "auto-stack-metrics[bot]"
           git config user.email "auto-stack-metrics[bot]@users.noreply.github.com"

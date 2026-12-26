@@ -33,7 +33,7 @@ async function ghFetch(url, token, options = {}) {
 }
 
 async function getContributionCalendar(token, username) {
-  const query = `query($login:String!){ user(login:$login){ contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } } } } }`;
+  const query = `query($login:String!){ user(login:$login){ contributionsCollection { totalCommitContributions restrictedContributionsCount contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } } } } }`;
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
@@ -49,7 +49,11 @@ async function getContributionCalendar(token, username) {
   }
   const json = await res.json();
   if (json.errors) throw new Error(`GitHub GraphQL errors: ${JSON.stringify(json.errors).slice(0, 300)}`);
-  return json.data.user.contributionsCollection.contributionCalendar;
+  const col = json.data.user.contributionsCollection;
+  const calendar = col.contributionCalendar;
+  calendar.totalCommitContributions =
+    (col.totalCommitContributions || 0) + (col.restrictedContributionsCount || 0);
+  return calendar;
 }
 
 function streaksFromCalendar(calendar) {
@@ -99,6 +103,7 @@ async function getRepoStats(token, username) {
   const langBytes = {};
   for (const repo of repos) {
     stars += repo.stargazers_count || 0;
+    if (repo.fork) continue;
     try {
       const langs = await ghFetch(repo.languages_url, token);
       for (const [k, v] of Object.entries(langs)) langBytes[k] = (langBytes[k] || 0) + v;
@@ -188,7 +193,7 @@ async function getCommitAndPrCounts(token, username) {
   }
   try {
     const search = await ghFetch(
-      `https://api.github.com/search/issues?q=author:${encodeURIComponent(username)}+type:pr`,
+      `https://api.github.com/search/issues?q=is:pr+author:${encodeURIComponent(username)}`,
       token
     );
     prs = search.total_count || 0;
@@ -232,11 +237,12 @@ async function run({ token, outputDir, cardWidth, readmePath, username }) {
   ]);
 
   const streaks = streaksFromCalendar(calendar);
+  const totalCommits = calendar.totalCommitContributions || counts.commits;
 
   fs.writeFileSync(path.join(outputDir, 'streak.svg'), streakCard({ width, ...streaks, brand: 'GitHub' }));
   fs.writeFileSync(
     path.join(outputDir, 'stats.svg'),
-    statsCard({ width, repos: repoStats.repos, commits: counts.commits, prs: counts.prs, stars: repoStats.stars, brand: 'GitHub' })
+    statsCard({ width, repos: repoStats.repos, commits: totalCommits, prs: counts.prs, stars: repoStats.stars, brand: 'GitHub' })
   );
   fs.writeFileSync(
     path.join(outputDir, 'languages.svg'),
