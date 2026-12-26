@@ -85,7 +85,7 @@ function statsCard({ width = 495, repos = 0, commits = 0, prs = 0, stars = 0, br
        <text class="value" x="${width - 20}" y="${y}" text-anchor="end">${value}</text>
      </g>`;
   const body = `
-  ${row(58, '📦 Public Repositories', repos)}
+  ${row(58, '📦 Total Repositories', repos)}
   ${row(84, '💾 Total Commits', commits)}
   ${row(110, '🔀 Pull Requests', prs)}
   ${row(136, '⭐ Total Stars', stars)}
