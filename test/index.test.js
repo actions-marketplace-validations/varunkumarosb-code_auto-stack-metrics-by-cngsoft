@@ -22,7 +22,7 @@ test('svg: streak card renders animated dark card at 495px', () => {
 
 test('svg: stats card renders repos/commits/prs/stars', () => {
   const svg = statsCard({ width: 495, repos: 10, commits: 500, prs: 42, stars: 99 });
-  assert.match(svg, /Public Repositories/);
+  assert.match(svg, /Total Repositories/);
   assert.match(svg, /Total Commits/);
   assert.match(svg, /Pull Requests/);
   assert.match(svg, /Total Stars/);
