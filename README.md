@@ -67,6 +67,17 @@ Add these markers to your profile README — the action updates everything betwe
 
 ```markdown
 <!-- AUTO-STACK:START -->
+## 🛠 Tech Stack
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![PocketBase](https://img.shields.io/badge/PocketBase-B8DBE4?style=flat-square&logo=pocketbase&logoColor=white)
+
+## 📊 Profile Metrics
+
+<img src="assets/streak.svg" width="495" alt="Contribution streak" />
+
+<img src="assets/stats.svg" width="495" alt="Profile stats" />
+
+<img src="assets/languages.svg" width="495" alt="Top languages" />
 <!-- AUTO-STACK:END -->
 ```
 
